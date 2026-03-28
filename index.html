@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paul - HR Planner</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #f8fafc;
+            color: #1f2937;
+        }
+
+        .typing-cursor {
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 50% {
+                opacity: 1;
+            }
+            51%, 100% {
+                opacity: 0;
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            animation: fadeIn 0.8s ease-in forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .navbar {
+            transition: background-color 0.3s ease, backdrop-filter 0.3s ease;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .navbar.scrolled {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .project-card {
+            background-color: #ffffff;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 2px solid transparent;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+        }
+
+        .project-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 32px rgba(124, 58, 237, 0.15);
+            border-color: rgba(124, 58, 237, 0.2);
+        }
+
+        .skill-badge {
+            background-color: #ede9fe;
+            border: 1px solid #c4b5fd;
+            color: #7c3aed;
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            display: inline-block;
+        }
+
+        .cta-button {
+            background-color: #7c3aed;
+            color: #ffffff;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 4px 12px rgba(124, 58, 237, 0.3);
+        }
+
+        .cta-button:hover {
+            background-color: #6d28d9;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(124, 58, 237, 0.4);
+        }
+
+        .cta-button-secondary {
+            background-color: transparent;
+            color: #7c3aed;
+            border: 2px solid #7c3aed;
+            padding: 0.65rem 1.4rem;
+        }
+
+        .cta-button-secondary:hover {
+            background-color: rgba(124, 58, 237, 0.05);
+        }
+
+        .social-icon {
+            width: 2.5rem;
+            height: 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #ffffff;
+            border: 2px solid #7c3aed;
+            border-radius: 50%;
+            color: #7c3aed;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .social-icon:hover {
+            background-color: #7c3aed;
+            color: #ffffff;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(124, 58, 237, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+    <!-- Navbar -->
+    <nav class="navbar fixed top-0 left-0 right-0 z-50 bg-white border-b border-slate-200">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex items-center">
+            <div class="text-4xl font-bold text-violet-600">
+                <a href="#home">Paul</a>
+            </div>
+            <ul class="hidden md:flex gap-12 text-sm font-medium text-slate-700 ml-auto">
+                <li><a href="#about" class="hover:text-violet-600 transition">About</a></li>
+                <li><a href="#projects" class="hover:text-violet-600 transition">Projects</a></li>
+                <li><a href="#contact" class="hover:text-violet-600 transition">Contact</a></li>
+            </ul>
+            <button class="md:hidden text-violet-600">☰</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center px-6 pt-20 bg-gradient-to-br from-violet-50 to-purple-50">
+        <div class="text-center max-w-3xl fade-in">
+            <h1 class="text-6xl md:text-7xl font-bold mb-4 text-slate-900">
+                <span id="typing-text"></span><span class="typing-cursor">|</span>
+            </h1>
+            <p class="text-2xl text-violet-600 mb-2 font-semibold">HR Planner</p>
+            <p class="text-lg text-slate-600 mb-8 max-w-2xl mx-auto">
+                사람과 조직을 연결하는 일을 합니다. 채용 전략부터 조직 문화까지 함께 성장할 수 있는 환경을 만드는 HR 기획자입니다.
+            </p>
+            <div class="flex gap-8 justify-center flex-wrap">
+                <a href="#contact" class="cta-button">Contact Me</a>
+                <a href="#" class="cta-button cta-button-secondary">Download CV</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="min-h-screen flex items-center px-6 py-20 bg-white">
+        <div class="max-w-3xl mx-auto w-full fade-in">
+            <h2 class="text-4xl font-bold mb-8 text-violet-600">About Me</h2>
+
+            <div class="mb-12">
+                <h3 class="text-xl font-semibold mb-4 text-slate-900">Introduction</h3>
+                <p class="text-slate-600 leading-relaxed mb-4">
+                    HR 기획을 통해 사람과 조직을 연결하는 일을 합니다. 채용 전략, 조직 문화, 인재 개발 프로그램 설계를 담당하고 있습니다. 데이터 기반의 의사결정과 따뜻한 인간관계를 모두 중요시하며, 조직 내 모든 구성원이 자신의 잠재력을 발휘할 수 있는 환경을 만드는 것이 목표입니다.
+                </p>
+                <p class="text-slate-600 leading-relaxed">
+                    전략적 HR 계획부터 일상의 임직원 관리까지, 조직의 성공을 위한 모든 단계에 기여하고 있습니다.
+                </p>
+            </div>
+
+            <div>
+                <h3 class="text-xl font-semibold mb-6 text-slate-900">Skills & Tools</h3>
+                <div class="flex flex-wrap gap-3">
+                    <span class="skill-badge">Excel</span>
+                    <span class="skill-badge">PowerPoint</span>
+                    <span class="skill-badge">HRIS</span>
+                    <span class="skill-badge">노동법</span>
+                    <span class="skill-badge">채용 기획</span>
+                    <span class="skill-badge">조직문화</span>
+                    <span class="skill-badge">데이터 분석</span>
+                    <span class="skill-badge">성과관리</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="min-h-screen flex items-center px-6 py-20 bg-slate-50">
+        <div class="max-w-5xl mx-auto w-full fade-in">
+            <h2 class="text-4xl font-bold mb-12 text-violet-600">Projects</h2>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="project-card p-6 rounded-lg">
+                    <h3 class="text-xl font-bold mb-3 text-slate-900">온보딩 프로그램 리디자인</h3>
+                    <p class="text-slate-600 mb-4 text-sm">
+                        신입사원 적응 프로그램을 전면 개편하여 첫 주 경험을 개선하고, 실질적인 조직 적응을 강화했습니다.
+                    </p>
+                    <div class="mb-4">
+                        <p class="text-violet-600 font-semibold text-sm">결과: 신입사원 적응률 40% 향상</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-xs bg-slate-200 text-slate-700 px-2 py-1 rounded">조직문화</span>
+                        <span class="text-xs bg-slate-200 text-slate-700 px-2 py-1 rounded">인재개발</span>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card p-6 rounded-lg">
+                    <h3 class="text-xl font-bold mb-3 text-slate-900">채용 프로세스 자동화</h3>
+                    <p class="text-slate-600 mb-4 text-sm">
+                        ATS(지원자 추적 시스템) 도입으로 채용 업무 효율을 극대화하고 후보자 경험을 개선했습니다.
+                    </p>
+                    <div class="mb-4">
+                        <p class="text-violet-600 font-semibold text-sm">결과: 채용 리드타임 30% 단축</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-xs bg-slate-200 text-slate-700 px-2 py-1 rounded">채용 기획</span>
+                        <span class="text-xs bg-slate-200 text-slate-700 px-2 py-1 rounded">자동화</span>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-card p-6 rounded-lg">
+                    <h3 class="text-xl font-bold mb-3 text-slate-900">조직문화 설문 시스템</h3>
+                    <p class="text-slate-600 mb-4 text-sm">
+                        분기별 직원 만족도 및 참여도를 측정하는 eNPS 체계를 구축하여 조직 건강도를 지속 모니터링합니다.
+                    </p>
+                    <div class="mb-4">
+                        <p class="text-violet-600 font-semibold text-sm">결과: 매분기 정량 데이터 확보</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="text-xs bg-slate-200 text-slate-700 px-2 py-1 rounded">조직문화</span>
+                        <span class="text-xs bg-slate-200 text-slate-700 px-2 py-1 rounded">데이터 분석</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="min-h-screen flex items-center justify-center px-6 py-20 bg-white">
+        <div class="text-center max-w-2xl fade-in">
+            <h2 class="text-4xl font-bold mb-8 text-violet-600">Let's Connect</h2>
+            <p class="text-lg text-slate-600 mb-8">
+                새로운 기회나 협력에 대한 문의는 언제든지 환영합니다.
+            </p>
+
+            <div class="mb-12">
+                <p class="text-slate-600 mb-2">📧 Email</p>
+                <a href="mailto:paul@example.com" class="text-violet-600 hover:text-violet-700 text-xl font-semibold">
+                    paul@example.com
+                </a>
+            </div>
+
+            <div class="flex justify-center gap-12">
+                <a href="https://linkedin.com" target="_blank" class="social-icon" title="LinkedIn">
+                    in
+                </a>
+                <a href="https://github.com" target="_blank" class="social-icon" title="GitHub">
+                    gh
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-100 py-16 px-6 text-center text-slate-600 text-sm border-t border-slate-200">
+        <p>&copy; 2026 Paul. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Typing animation
+        const text = "Paul";
+        const typingTextElement = document.getElementById("typing-text");
+        let index = 0;
+
+        function type() {
+            if (index < text.length) {
+                typingTextElement.textContent += text.charAt(index);
+                index++;
+                setTimeout(type, 150);
+            }
+        }
+
+        window.addEventListener("load", () => {
+            type();
+        });
+
+        // Navbar scroll effect
+        const navbar = document.querySelector(".navbar");
+        window.addEventListener("scroll", () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add("scrolled");
+            } else {
+                navbar.classList.remove("scrolled");
+            }
+        });
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = "1";
+                    entry.target.style.transform = "translateY(0)";
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll(".fade-in").forEach((element) => {
+            element.style.opacity = "0";
+            element.style.transform = "translateY(20px)";
+            element.style.transition = "opacity 0.8s ease, transform 0.8s ease";
+            observer.observe(element);
+        });
+
+        // Mobile menu toggle
+        const menuButton = document.querySelector(".md\\:hidden");
+        if (menuButton) {
+            menuButton.addEventListener("click", () => {
+                const menu = document.querySelector("ul");
+                menu?.classList.toggle("hidden");
+            });
+        }
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+            anchor.addEventListener("click", function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute("href"));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: "smooth",
+                        block: "start"
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
